@@ -8,6 +8,20 @@
     />
     <meta name="color-scheme" content="dark light" />
     <meta name="theme-color" content="#0e0e10" />
+    <meta name="darkreader-lock" />
+    <style>html{background:#0e0e10}html.light{background:#f4f2eb}</style>
+    <script>
+      // Set the saved palette before the stylesheet or application can paint.
+      const root = document.documentElement;
+      if (/Android/i.test(navigator.userAgent)) root.classList.add("android");
+      try {
+        if (JSON.parse(localStorage.getItem("vibedex_state_v1"))?.light) {
+          root.classList.add("light");
+          document.querySelector('meta[name="theme-color"]').content =
+            "#f4f2eb";
+        }
+      } catch {}
+    </script>
     <title>VIBEDEX. Словник вайбкодингу</title>
     <meta
       name="description"
@@ -16,8 +30,8 @@
     <meta property="og:title" content="VIBEDEX. Словник вайбкодингу" />
     <meta property="og:image" content="https://bornweb3.github.io/vibedex/cover.png" />
     <link rel="icon" href="./icon.svg" />
-    <script type="module" crossorigin src="./assets/index-FvA3jKlD.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-bL6u8zqt.css">
+    <script type="module" crossorigin src="./assets/index-gja2Uvs-.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BZLpnlzv.css">
   </head>
   <body>
     <div id="root"></div>
